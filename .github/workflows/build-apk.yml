@@ -1,4 +1,4 @@
-name: Build Khotwa APK
+name:  Khotwa APK
 
 on:
   workflow_dispatch:
