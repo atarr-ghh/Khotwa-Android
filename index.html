@@ -1,0 +1,30 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12372e"><title>خطوة</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#12372e;--paper:#fffdf8;--gold:#c8a76b;--muted:#6f7a72;--line:#e9e2d4}
+*{box-sizing:border-box}body{margin:0;background:#f5f0e5;color:#18382e;font-family:Alexandria,sans-serif}
+button,input,select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);color:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:12px}header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:14px}
+h1,h2,h3,.dhikr{font-family:"Noto Naskh Arabic",serif}h1,h2{margin:0}h3{margin:0 0 12px}select{max-width:150px}
+.hero{background:linear-gradient(125deg,var(--g),#205543);color:#fffdf7;border-radius:26px;padding:22px;font-size:13px;line-height:1.9}
+nav{display:flex;gap:7px;overflow:auto;padding:14px 0}nav button{white-space:nowrap}
+.primary,.on,nav .on{background:var(--g);color:#fff}
+.page{display:none}.page.on{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:17px;margin-bottom:14px}
+.prayers,.stickers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prayer{border:1px solid var(--line);border-radius:15px;padding:10px;text-align:center}.prayer:last-child{grid-column:1/-1}.prayer time{display:block;color:var(--muted);margin:5px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}small,.muted{font-size:12px;color:var(--muted)}
+progress{width:100%;accent-color:var(--gold);margin:10px 0}.stickers{grid-template-columns:repeat(3,1fr);font-size:30px;text-align:center}.dhikr{font-size:19px;line-height:2.1}
+</style></head><body><div class="app">
+<header><div><h1>خطوة</h1><small>عبادتك، يومًا بيوم</small></div><div><select id="city" aria-label="المدينة"></select> <button id="locate" aria-label="استخدم موقعي">⌖</button></div></header>
+<div class="hero"><h2>أهلًا بيوم جديد</h2>كل خطوة خير، حتى لو كانت صغيرة.<div id="greg"></div><div id="hijri"></div><b id="count"></b></div>
+<nav id="nav"><button class="on" data-p="today">اليوم</button><button data-p="journey">رحلتي</button><button data-p="collection">مجموعتي</button><button data-p="goals">أهدافي</button><button data-p="adhkar">الأذكار</button><button data-p="settings">الإعدادات</button></nav>
+<section class="page on" id="today"><div class="card"><h3>صلوات اليوم</h3><div class="prayers" id="prayers"></div></div>
+<div class="card"><h3>هدفك اليومي</h3><b id="goalName"></b><progress id="bar" max="6"></progress><button class="primary" id="goalDone"></button><p class="muted" id="msg"></p></div>
+<div class="card"><h3>النوافل</h3><div id="nafl"></div><p class="muted">الأوقات المذكورة تقريبية. تجنب أوقات النهي عن الصلاة.</p></div></section>
+<section class="page" id="journey"><div class="card"><h3>رحلتي</h3><div id="history"></div></div></section>
+<section class="page" id="collection"><div class="card"><h3>مجموعتي</h3><div class="stickers" id="stickers"></div></div></section>
+<section class="page" id="goals"><div class="card"><h3>تعديل الهدف اليومي</h3><input id="goalInput" maxlength="70"> <button class="primary" id="saveGoal">حفظ الهدف</button></div></section>
+<section class="page" id="adhkar"><div class="card"><h3>الأذكار</h3><select id="type"><option value="morning">أذكار الصباح</option><option value="evening">أذكار المساء</option><option value="after">أذكار بعد الصلاة</option></select><div class="dhikr" id="dhikr"></div></div></section>
+<section class="page" id="settings"><div class="card"><h3>الإعدادات</h3><button class="primary" id="notify">تفعيل التنبيهات</button> <button id="reset">مسح البيانات</button><p class="muted">بياناتك محفوظة على هذا الجهاز فقط. التنبيهات تعمل والتطبيق مفتوح.</p></div></section>
+</div><script src="app.js"></script></body></html>
