@@ -1,5 +1,5 @@
 
-name: Khotwa APK
+name: Build Khotwa Standalone APK
 
 on:
   workflow_dispatch:
@@ -14,12 +14,52 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract Android project ZIP
+      - name: Prepare Android project
         run: |
-          unzip -o khotwa-android-project.zip -d .
-          test -f settings.gradle
-          test -f app/build.gradle
-          test -f app/src/main/AndroidManifest.xml
+          mkdir -p app/src/main/assets
+          mkdir -p app/src/main/java/ly/khotwa/app
+
+          mkdir -p extracted
+          unzip -o Khotwa-Standalone-HTML.zip -d extracted
+
+          HTML_FILE=$(find extracted -type f -name index.html | head -n 1)
+
+          if [ -z "$HTML_FILE" ]; then
+            echo "index.html not found in standalone ZIP"
+            exit 1
+          fi
+
+          cp "$HTML_FILE" app/src/main/assets/index.html
+          cp MainActivity.java app/src/main/java/ly/khotwa/app/MainActivity.java
+          cp AndroidManifest.xml app/src/main/AndroidManifest.xml
+
+          cat > app/build.gradle <<'EOF'
+          plugins {
+              id 'com.android.application' version '8.7.3'
+          }
+
+          android {
+              namespace 'ly.khotwa.app'
+              compileSdk 35
+
+              defaultConfig {
+                  applicationId 'ly.khotwa.app'
+                  minSdk 23
+                  targetSdk 35
+                  versionCode 1
+                  versionName '1.0'
+              }
+          }
+
+          dependencies {
+              implementation 'androidx.webkit:webkit:1.12.1'
+          }
+          EOF
+
+          cat > build.gradle <<'EOF'
+          EOF
+
+          test -s app/src/main/assets/index.html
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -43,5 +83,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Khotwa-APK
+          name: Khotwa-Standalone-APK
           path: app/build/outputs/apk/debug/app-debug.apk
